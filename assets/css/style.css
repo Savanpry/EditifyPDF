@@ -1,0 +1,519 @@
+:root {
+    --bg-main: #0f1115;
+    --bg-sidebar: #161920;
+    --bg-panel: #1e222a;
+    --bg-hover: #2a2f3a;
+    --accent: #5b50ff;
+    --accent-hover: #4a40e0;
+    --text-primary: #ffffff;
+    --text-secondary: #949db1;
+    --border-color: #2a2f3a;
+    --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.2);
+    --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.3);
+    --radius-sm: 6px;
+    --radius-md: 10px;
+    --radius-lg: 16px;
+
+    --pdf-bg: #e5e5e5;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--bg-main);
+    color: var(--text-primary);
+    overflow: hidden;
+    height: 100vh;
+}
+
+.app-container {
+    display: flex;
+    height: 100vh;
+    width: 100vw;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--bg-hover);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--text-secondary);
+}
+
+/* Sidebar */
+.sidebar {
+    width: 280px;
+    background-color: var(--bg-sidebar);
+    border-right: 1px solid var(--border-color);
+    display: flex;
+    flex-direction: column;
+    z-index: 10;
+}
+
+.brand {
+    padding: 24px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.logo {
+    width: 36px;
+    height: 36px;
+    background: linear-gradient(135deg, var(--accent), #ff5050);
+    border-radius: var(--radius-md);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    box-shadow: var(--shadow-sm);
+}
+
+.brand h1 {
+    font-size: 18px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+.tools-section,
+.pages-section {
+    padding: 24px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+h3 {
+    font-size: 12px;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+    font-weight: 600;
+    letter-spacing: 1px;
+    margin-bottom: 16px;
+}
+
+.tool-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+}
+
+.tool-btn {
+    background: var(--bg-panel);
+    border: 1px solid var(--border-color);
+    color: var(--text-secondary);
+    padding: 12px;
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.2s ease;
+    font-family: inherit;
+}
+
+.tool-btn i {
+    font-size: 18px;
+}
+
+.tool-btn span {
+    font-size: 11px;
+    font-weight: 500;
+}
+
+.tool-btn:hover {
+    background: var(--bg-hover);
+    color: var(--text-primary);
+}
+
+.tool-btn.active {
+    background: rgba(91, 80, 255, 0.1);
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+.pages-section {
+    flex: 1;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.thumbnails-container {
+    flex: 1;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.empty-state-text {
+    color: var(--text-secondary);
+    font-size: 13px;
+    text-align: center;
+    margin-top: 20px;
+    font-style: italic;
+}
+
+.thumbnail-wrapper {
+    background: var(--bg-panel);
+    border: 2px solid transparent;
+    border-radius: var(--radius-sm);
+    padding: 8px;
+    cursor: pointer;
+    transition: all 0.2s;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+
+.thumbnail-wrapper:hover {
+    border-color: var(--border-color);
+}
+
+.thumbnail-wrapper.active {
+    border-color: var(--accent);
+    background: rgba(91, 80, 255, 0.05);
+}
+
+.thumbnail-wrapper canvas {
+    max-width: 100%;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+    background: white;
+}
+
+.page-num {
+    font-size: 11px;
+    color: var(--text-secondary);
+}
+
+.actions-section {
+    padding: 24px;
+    border-top: 1px solid var(--border-color);
+}
+
+.action-btn {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: var(--radius-md);
+    font-family: inherit;
+    font-weight: 600;
+    font-size: 14px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: all 0.2s ease;
+}
+
+.action-btn.primary {
+    background: var(--accent);
+    color: white;
+}
+
+.action-btn.primary:hover:not(:disabled) {
+    background: var(--accent-hover);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(91, 80, 255, 0.3);
+}
+
+.action-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    background: var(--bg-panel);
+    color: var(--text-secondary);
+}
+
+/* Main Workspace */
+.workspace {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+}
+
+.workspace-header {
+    height: 70px;
+    background: var(--bg-main);
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 32px;
+    z-index: 5;
+}
+
+.doc-info {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.doc-info h2 {
+    font-size: 16px;
+    font-weight: 500;
+}
+
+.badge {
+    background: var(--bg-panel);
+    padding: 4px 10px;
+    border-radius: 100px;
+    font-size: 12px;
+    color: var(--text-secondary);
+    border: 1px solid var(--border-color);
+}
+
+.zoom-controls {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: var(--bg-panel);
+    padding: 4px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-color);
+}
+
+.icon-btn {
+    background: transparent;
+    border: none;
+    color: var(--text-secondary);
+    width: 32px;
+    height: 32px;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+}
+
+.icon-btn:hover {
+    background: var(--bg-hover);
+    color: var(--text-primary);
+}
+
+#zoom-level {
+    font-size: 13px;
+    font-weight: 500;
+    min-width: 48px;
+    text-align: center;
+}
+
+.canvas-container {
+    flex: 1;
+    background-color: var(--bg-main);
+    overflow: auto;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    padding: 40px;
+    background-image: radial-gradient(var(--border-color) 1px, transparent 1px);
+    background-size: 20px 20px;
+}
+
+/* Dropzone */
+.dropzone {
+    width: 100%;
+    max-width: 600px;
+    height: 100%;
+    max-height: 400px;
+    margin: auto;
+    border: 2px dashed var(--border-color);
+    border-radius: var(--radius-lg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(30, 34, 42, 0.5);
+    backdrop-filter: blur(10px);
+    transition: all 0.3s ease;
+}
+
+.dropzone.dragover {
+    border-color: var(--accent);
+    background: rgba(91, 80, 255, 0.05);
+    transform: scale(1.02);
+}
+
+.dropzone-content {
+    text-align: center;
+}
+
+.upload-icon {
+    font-size: 64px;
+    color: var(--accent);
+    margin-bottom: 24px;
+    filter: drop-shadow(0 4px 12px rgba(91, 80, 255, 0.3));
+}
+
+.dropzone-content h2 {
+    font-size: 24px;
+    margin-bottom: 12px;
+    font-weight: 600;
+}
+
+.dropzone-content p {
+    color: var(--text-secondary);
+    margin-bottom: 32px;
+    font-size: 14px;
+}
+
+.upload-btn {
+    background: var(--accent);
+    color: white;
+    border: none;
+    padding: 12px 28px;
+    border-radius: 100px;
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+    box-shadow: 0 4px 12px rgba(91, 80, 255, 0.3);
+}
+
+.upload-btn:hover {
+    background: var(--accent-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(91, 80, 255, 0.4);
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* PDF Viewer */
+.pdf-viewer {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    align-items: center;
+    width: 100%;
+}
+
+.page-container {
+    position: relative;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    background: white;
+    /* PDF pages should generally have a white background for readability unless inverted */
+}
+
+.page-container canvas {
+    display: block;
+}
+
+/* Editor Overlay Elements */
+.editor-layer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 10;
+    overflow: hidden;
+}
+
+.editor-layer.active {
+    pointer-events: auto;
+}
+
+.drawing-canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+.editor-layer.active[data-tool="draw"] .drawing-canvas,
+.editor-layer.active[data-tool="highlight"] .drawing-canvas,
+.editor-layer.active[data-tool="eraser"] .drawing-canvas {
+    pointer-events: auto;
+}
+
+.text-annotation {
+    position: absolute;
+    background: transparent;
+    border: 1px dashed transparent;
+    color: #000;
+    font-family: Helvetica, Arial, sans-serif;
+    font-size: 16px;
+    padding: 2px;
+    outline: none;
+    min-width: 20px;
+    white-space: pre-wrap;
+    word-wrap: break-word;
+    cursor: text;
+    pointer-events: auto;
+}
+
+.text-annotation:focus,
+.text-annotation:hover {
+    border-color: var(--accent);
+    background: rgba(255, 255, 255, 0.5);
+}
+
+/* Extracted PDF Text Items (Smart Edit) */
+.text-selection-layer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 15;
+}
+
+.editor-layer.active[data-tool="edit"]~.text-selection-layer {
+    pointer-events: auto;
+}
+
+.pdf-text-item {
+    position: absolute;
+    color: transparent;
+    cursor: text;
+    white-space: pre;
+    transform-origin: 0% 0%;
+    pointer-events: auto;
+    border: 1px dashed transparent;
+    border-radius: 2px;
+    box-sizing: border-box;
+}
+
+.editor-layer.active[data-tool="edit"]~.text-selection-layer .pdf-text-item:hover {
+    border-color: #007bff;
+    background: rgba(0, 123, 255, 0.1);
+}
+
+.pdf-text-item.editing,
+.pdf-text-item.edited {
+    outline: none;
+    z-index: 20;
+    padding: 0;
+    margin: 0;
+    border-color: transparent !important;
+}
+
+.pdf-text-item.edited {
+    z-index: 10;
+}

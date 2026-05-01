@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PDF Editor Studio</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- PDF.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+    <script>
+        // Set worker path
+        pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+    </script>
+    <!-- PDF-lib for editing and exporting -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="logo">
+                    <i class="fa-solid fa-file-pdf"></i>
+                </div>
+                <h1>EditifyPDF</h1>
+            </div>
+
+            <div class="tools-section">
+                <h3>Tools</h3>
+                <div class="tool-grid">
+                    <button class="tool-btn active" data-tool="select" title="Select">
+                        <i class="fa-solid fa-arrow-pointer"></i>
+                        <span>Select</span>
+                    </button>
+                    <button class="tool-btn" data-tool="edit" title="Edit Existing Text">
+                        <i class="fa-solid fa-pen-to-square"></i>
+                        <span>Edit Text</span>
+                    </button>
+                    <button class="tool-btn" data-tool="text" title="Add Text">
+                        <i class="fa-solid fa-t"></i>
+                        <span>Add Text</span>
+                    </button>
+                    <button class="tool-btn" data-tool="draw" title="Draw">
+                        <i class="fa-solid fa-pen"></i>
+                        <span>Draw</span>
+                    </button>
+                    <button class="tool-btn" data-tool="highlight" title="Highlight">
+                        <i class="fa-solid fa-highlighter"></i>
+                        <span>Highlight</span>
+                    </button>
+                    <button class="tool-btn" data-tool="image" title="Add Image">
+                        <i class="fa-regular fa-image"></i>
+                        <span>Image</span>
+                    </button>
+                    <button class="tool-btn" data-tool="signature" title="Add Signature">
+                        <i class="fa-solid fa-signature"></i>
+                        <span>Sign</span>
+                    </button>
+                    <button class="tool-btn" data-tool="eraser" title="Whiteout / Erase">
+                        <i class="fa-solid fa-eraser"></i>
+                        <span>Eraser</span>
+                    </button>
+                </div>
+                
+                <div style="margin-top: 16px;">
+                    <h3 style="margin-bottom: 8px;">Text Style</h3>
+                    <div style="display: flex; gap: 8px;">
+                        <input type="color" id="text-color-picker" value="#000000" style="flex: 1; height: 36px; border: none; border-radius: 6px; cursor: pointer; background: transparent;" title="Text Color">
+                        <button id="bold-toggle-btn" class="tool-btn" style="width: 36px; height: 36px; padding: 0; display: flex; justify-content: center; align-items: center;" title="Toggle Bold">
+                            <i class="fa-solid fa-bold"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pages-section">
+                <h3>Pages</h3>
+                <div id="thumbnails-container" class="thumbnails-container">
+                    <!-- Thumbnails will be generated here -->
+                    <div class="empty-state-text">No document loaded</div>
+                </div>
+            </div>
+
+            <div class="actions-section">
+                <button id="download-btn" class="action-btn primary" disabled>
+                    <i class="fa-solid fa-download"></i> Export PDF
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Workspace -->
+        <main class="workspace">
+            <header class="workspace-header">
+                <div class="doc-info">
+                    <h2 id="doc-title">Untitled Document</h2>
+                    <span id="doc-pages" class="badge">0 Pages</span>
+                </div>
+                <div class="zoom-controls">
+                    <button class="icon-btn" id="zoom-out" title="Zoom Out"><i class="fa-solid fa-minus"></i></button>
+                    <span id="zoom-level">100%</span>
+                    <button class="icon-btn" id="zoom-in" title="Zoom In"><i class="fa-solid fa-plus"></i></button>
+                </div>
+            </header>
+
+            <div class="canvas-container" id="canvas-wrapper">
+                <!-- Dropzone for empty state -->
+                <div id="dropzone" class="dropzone">
+                    <div class="dropzone-content">
+                        <div class="upload-icon">
+                            <i class="fa-solid fa-cloud-arrow-up"></i>
+                        </div>
+                        <h2>Upload PDF Document</h2>
+                        <p>Drag and drop your PDF file here or click to browse</p>
+                        <input type="file" id="file-input" accept="application/pdf" hidden>
+                        <button class="upload-btn" onclick="document.getElementById('file-input').click()">
+                            Browse Files
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- The actual PDF renderer -->
+                <div id="pdf-viewer" class="pdf-viewer hidden">
+                    <!-- Canvas elements will be injected here -->
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="assets/js/script.js"></script>
+</body>
+</html>
